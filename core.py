@@ -8,7 +8,7 @@ import base64
 import bz2
 import re
 
-# --- Giữ nguyên các hàm helper từ code gốc ---
+# --- CÁC HÀM HELPER & RANDOM ---
 def _rd():
     return "".join(__import__("random").sample(
         [chr(i) for i in range(97, 122)], k=5))
@@ -58,7 +58,7 @@ def obfint(v):
 def varsobf(v):
     return f"""({(v)}) if bool(bool(bool({(v)}))) < bool(type(int({randomint()})>int({randomint()})<int({randomint()})>int({randomint()}))) and bool(str(str({randomint()})>int({randomint()})<int({randomint()})>int({randomint()}))) > 2 else {v}"""
 
-# Các biến global cần thiết
+# --- CÁC BIẾN GLOBAL OBFS ---
 _join = "h2o"
 _lambda = "ᅠ"
 _int = "h2so4"
@@ -97,7 +97,7 @@ _temp1 = rd()
 _wt = rd()
 _exp = rd()
 
-# Variable block setup
+# --- BIẾN VAR ĐỂ CHÈN VÀO CODE ---
 var = fr"""
 globals()['{_bool}'] = {varsobf('bool')}
 globals()['{_str}'] =  {varsobf('str')}
@@ -185,8 +185,9 @@ except:pass
 finally:pass
 """
 
+# --- AST MANIPULATION FUNCTIONS ---
+
 def _moreobf(tree):
-    # (Giữ nguyên logic của hàm _moreobf trong code gốc)
     import random
     def rd(): return str(random.randint(0x1E000000000, 0x7E000000000))
     def junk(en, max_value):
@@ -305,7 +306,7 @@ def obf(code):
     j = ast_to_code(tbd)
     return j
 
-# --- LOGIC CHÍNH ĐƯỢC GÓI VÀO HÀM ---
+# --- MAIN LOGIC WRAPPER ---
 
 def run_obfuscation(code_content, mode, more_obf_flag, anti_debug_flag, compile_flag):
     # Prepare flags
@@ -324,9 +325,9 @@ if '{sys.version[0]+sys.version[1]+sys.version[2]+sys.version[3]}' not in sys.ve
     input("Your python version does not work on this code, please install {sys.version[0]+sys.version[1]+sys.version[2]+sys.version[3]}")
     __import__("sys").exit()
 """
-    # Author block (rút gọn cho gọn code)
+    # Author block (ĐÃ SỬA LỖI SYNTAX: 5 NGOẶC MỞ - 5 NGOẶC ĐÓNG)
     author = f"""
-((((([["ENJULY19"],["https://phatnottaken.x10.mx"],["PYTHON"],3.11],[__import__("builtins").exec({checkver.encode()})]))))))
+((((([["ENJULY19"],["https://phatnottaken.x10.mx"],["PYTHON"],3.11],[__import__("builtins").exec({checkver.encode()})])))))
 """
     
     # Anti-debug block
